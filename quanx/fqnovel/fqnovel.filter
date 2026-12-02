@@ -1,0 +1,56 @@
+# 番茄小说去广告 - Quantumult X 本地规则优化版
+# 说明：QX 中 host = DOMAIN，host-suffix = DOMAIN-SUFFIX
+# 优先级：精确域名 > 后缀 > 关键字 > IP，把高频且确定的放前面
+
+# ========== 精确域名拦截（原 DOMAIN / host 重复项合并） ==========
+host, i.snssdk.com, reject
+host, i-lq.snssdk.com, reject
+host, dig.bdurl.net, reject
+host, activity-ag.awemeughun.com, reject
+host, mcs.snssdk.com, reject
+host, tnc3-alisc1.snssdk.com, reject
+host, tnc3-aliec2.snssdk.com, reject
+host, security-lq.snssdk.com, reject
+host, is.snssdk.com, reject
+host, vas-lf-x.snssdk.com, reject
+host, msync-im1-vip6-std.easemob.com, reject
+host, apd-pcdnwxlogin.teg.tencent-cloud.net, reject
+host, api.iegadp.qq.com, reject
+host, sf3-ttcdn-tos.pstatp.com, reject
+host, v6-novelapp.ixigua.com, reject
+host, p6-ad-sign.byteimg.com, reject
+host, p9-ad-sign.byteimg.com, reject
+
+# ========== 通配/后缀拦截（修复原 * 开头无效写法） ==========
+# 原 host, *default.ixigua.com 在 QX 中无效，改用 keyword
+host-keyword, default.ixigua.com, reject
+host-keyword, novelapp.ixigua.com, reject
+
+# ========== 域名后缀拦截（合并原 DOMAIN-SUFFIX 与 host-suffix） ==========
+host-suffix, zijieapi.com, reject
+host-suffix, pglstatp-toutiao.com, reject
+host-suffix, byteorge.com, reject
+host-suffix, bytegoofy.com, reject
+host-suffix, bytedance.com, reject
+host-suffix, ecombdapi.com, reject
+host-suffix, ecombdimg.com, reject
+
+# ========== IP 段拦截（保留去重后的有效条目） ==========
+ip-cidr, 49.71.37.101/32, reject, no-resolve
+ip-cidr, 117.71.105.23/32, reject, no-resolve
+ip-cidr, 218.94.207.205/32, reject, no-resolve
+ip-cidr, 117.92.229.188/32, reject, no-resolve
+ip-cidr, 101.36.166.16/32, reject, no-resolve
+ip-cidr, 180.96.2.114/32, reject, no-resolve
+ip-cidr, 117.167.107.56/32, reject, no-resolve
+ip-cidr, 117.167.107.54/32, reject, no-resolve
+ip-cidr, 117.167.111.191/32, reject, no-resolve
+ip-cidr, 117.169.97.216/32, reject, no-resolve
+ip-cidr, 117.169.106.240/32, reject, no-resolve
+ip-cidr, 117.169.114.254/32, reject, no-resolve
+ip-cidr, 120.232.220.219/32, reject, no-resolve
+ip-cidr, 120.233.202.25/32, reject, no-resolve
+ip-cidr, 120.233.80.195/32, reject, no-resolve
+
+# ========== 放行/直连（放最后，避免误杀） ==========
+host, lf-sourcecdn-tos.bytegecko.com, direct
